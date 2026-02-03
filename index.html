@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leggi - Riflessione</title>
+  <style>
+    :root {
+      --bg-color: #0a0a0a;
+      --text-color: #ffffff;
+      --accent-color: #888888;
+      --transition-speed: 1.5s;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 600px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    #message {
+      font-size: 1.8rem;
+      font-weight: 300;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--transition-speed) ease, transform var(--transition-speed) ease;
+    }
+
+    #message.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sub-text {
+      color: var(--accent-color);
+      font-size: 1.1rem;
+      margin-top: 20px;
+      display: block;
+    }
+
+    /* Subtle pulse animation for the final call to action */
+    .highlight {
+      color: #fff;
+      font-weight: 500;
+      text-shadow: 0 0 15px rgba(255,255,255,0.3);
+    }
+
+    @media (max-width: 480px) {
+      #message {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const messageElement = document.getElementById('message');
+    
+    // The sequence of thoughts to display
+    const sequence = [
+      { text: "Continua a guardare.", duration: 3000 },
+      { text: "È esattamente quello che fai sempre.", duration: 3500 },
+      { text: "Scorrere. Aspettare.<br>Cercare qualcosa che non c'è.", duration: 4000 },
+      { text: "Oppure...", duration: 2500 },
+      { text: "<span class='highlight'>Posa il telefono.</span><br><br>Apri un libro.", duration: 10000 }
+    ];
+
+    let currentIndex = 0;
+
+    function showNextMessage() {
+      if (currentIndex >= sequence.length) return;
+
+      const currentItem = sequence[currentIndex];
+      
+      // Step 1: Fade out
+      messageElement.classList.remove('visible');
+      
+      setTimeout(() => {
+        // Step 2: Change text
+        messageElement.innerHTML = currentItem.text;
+        
+        // Step 3: Fade in
+        messageElement.classList.add('visible');
+        
+        // Step 4: Schedule next message
+        setTimeout(() => {
+          currentIndex++;
+          showNextMessage();
+        }, currentItem.duration);
+        
+      }, 1000); // Wait for fade out animation to finish before changing text
+    }
+
+    // Start the sequence after a small initial delay
+    window.onload = () => {
+      setTimeout(showNextMessage, 1000);
+    };
+  </script>
+</body>
+</html>
